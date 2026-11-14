@@ -1,0 +1,2622 @@
+{
+  "info": {
+    "name": "Musawo API v1",
+    "description": "Musawo emergency medical routing API. Set base_url, then run \"POST /auth/login\": the tokens are saved automatically. Demo logins are listed in README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register/student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register/student",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register",
+                "student"
+              ],
+              "query": []
+            },
+            "description": "Create a student account. `consent` must be `true` (privacy notice, Data Protection and Privacy Act 2019). Phone numbers are normalised to E.164 (`0772...` becomes `+256772...`). Sends an email-verification link; login is not blocked by it. Returns tokens, like login. Limit: 10 sign-ups per hour per IP.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jane Student\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"0772100200\",\n  \"password\": \"Passw0rd!\",\n  \"student_reg_no\": \"2026/BSE/001/PS\",\n  \"emergency_contact_name\": \"Mary Student\",\n  \"emergency_contact_phone\": \"0772100201\",\n  \"consent\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 201",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/register/student",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register",
+                    "student"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"tokens\": {\n      \"token_type\": \"Bearer\",\n      \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n      \"expires_in\": 900,\n      \"refresh_token\": \"fe89d3e0b962edf0...\",\n      \"refresh_expires_in\": 2592000\n    },\n    \"user\": {\n      \"id\": 19,\n      \"full_name\": \"Jane Student\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+256772100200\",\n      \"status\": \"active\",\n      \"email_verified\": false,\n      \"must_change_password\": false,\n      \"roles\": [\n        \"student\"\n      ],\n      \"permissions\": [\n        \"facility.view\",\n        \"case.create\",\n        \"... (3 more)\"\n      ],\n      \"facility_id\": null,\n      \"student\": {\n        \"student_reg_no\": \"2026/BSE/001/PS\",\n        \"emergency_contact_name\": \"Mary Student\",\n        \"emergency_contact_phone\": \"+256772100201\"\n      },\n      \"doctor\": null\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success && j.data && j.data.tokens) {",
+                  "  pm.collectionVariables.set('access_token', j.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', j.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/register/doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register/doctor",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register",
+                "doctor"
+              ],
+              "query": []
+            },
+            "description": "Clinician sign-up as `multipart/form-data`. Optional file field `licence_document` (PDF, JPG or PNG, max 5 MB, checked with finfo). `facility_id` must be an approved facility (`GET /facilities/approved-list`), `specialty_service_id` from `GET /services`, `cadre` one of `doctor`, `clinical_officer`, `nurse`, `midwife`. The account starts as `pending_verification` and receives no cases until the Facility Admin verifies it.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Dr John Clinician",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "0772100300",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Passw0rd!",
+                  "type": "text"
+                },
+                {
+                  "key": "facility_id",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "cadre",
+                  "value": "doctor",
+                  "type": "text"
+                },
+                {
+                  "key": "specialty_service_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "licence_number",
+                  "value": "UMDPC-12345",
+                  "type": "text"
+                },
+                {
+                  "key": "licence_document",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 201",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/register/doctor",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register",
+                    "doctor"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"tokens\": {\n      \"token_type\": \"Bearer\",\n      \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n      \"expires_in\": 900,\n      \"refresh_token\": \"9260de3d96ccfe95...\",\n      \"refresh_expires_in\": 2592000\n    },\n    \"user\": {\n      \"id\": 20,\n      \"full_name\": \"Dr John Clinician\",\n      \"email\": \"john@example.com\",\n      \"phone\": \"+256772100300\",\n      \"status\": \"pending\",\n      \"email_verified\": false,\n      \"must_change_password\": false,\n      \"roles\": [\n        \"doctor\"\n      ],\n      \"permissions\": [\n        \"facility.view\",\n        \"availability.update_own\",\n        \"... (6 more)\"\n      ],\n      \"facility_id\": 2,\n      \"student\": null,\n      \"doctor\": {\n        \"facility_id\": 2,\n        \"facility_name\": \"DEMO - Kakoba Health Centre\",\n        \"cadre\": \"doctor\",\n        \"specialty\": {\n          \"id\": 1,\n          \"key\": \"general\",\n          \"name\": \"General\"\n        },\n        \"licence_number\": \"UMDPC-12345\",\n        \"licensing_council\": \"UMDPC\",\n        \"verification_status\": \"pending_verification\",\n        \"rejection_reason\": null,\n        \"availability\": \"off_duty\"\n      }\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success && j.data && j.data.tokens) {",
+                  "  pm.collectionVariables.set('access_token', j.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', j.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Returns an access token (JWT, 15 minutes), a rotating refresh token (30 days), the user, roles and permissions. Rate limit: 5 attempts per minute per IP + email. 5 failures in 15 minutes lock the account for 15 minutes. Errors are generic on purpose.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"Passw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"tokens\": {\n      \"token_type\": \"Bearer\",\n      \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n      \"expires_in\": 900,\n      \"refresh_token\": \"1db849b916339ebd...\",\n      \"refresh_expires_in\": 2592000\n    },\n    \"user\": {\n      \"id\": 19,\n      \"full_name\": \"Jane Student\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+256772100200\",\n      \"status\": \"active\",\n      \"email_verified\": false,\n      \"must_change_password\": false,\n      \"roles\": [\n        \"student\"\n      ],\n      \"permissions\": [\n        \"facility.view\",\n        \"case.create\",\n        \"... (3 more)\"\n      ],\n      \"facility_id\": null,\n      \"student\": {\n        \"student_reg_no\": \"2026/BSE/001/PS\",\n        \"emergency_contact_name\": \"Mary Student\",\n        \"emergency_contact_phone\": \"+256772100201\"\n      },\n      \"doctor\": null\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success && j.data && j.data.tokens) {",
+                  "  pm.collectionVariables.set('access_token', j.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', j.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ],
+              "query": []
+            },
+            "description": "Exchange the refresh token for a new pair. Each refresh token works once. Re-using an old one revokes the whole session family (`refresh_reused`) and the user must sign in again.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/refresh",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"tokens\": {\n      \"token_type\": \"Bearer\",\n      \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n      \"expires_in\": 900,\n      \"refresh_token\": \"f0491e5f61553a12...\",\n      \"refresh_expires_in\": 2592000\n    },\n    \"user\": {\n      \"id\": 19,\n      \"full_name\": \"Jane Student\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+256772100200\",\n      \"status\": \"active\",\n      \"email_verified\": false,\n      \"must_change_password\": false,\n      \"roles\": [\n        \"student\"\n      ],\n      \"permissions\": [\n        \"facility.view\",\n        \"case.create\",\n        \"... (3 more)\"\n      ],\n      \"facility_id\": null,\n      \"student\": {\n        \"student_reg_no\": \"2026/BSE/001/PS\",\n        \"emergency_contact_name\": \"Mary Student\",\n        \"emergency_contact_phone\": \"+256772100201\"\n      },\n      \"doctor\": null\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success && j.data && j.data.tokens) {",
+                  "  pm.collectionVariables.set('access_token', j.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', j.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ],
+              "query": []
+            },
+            "description": "Revokes the refresh token (and its family). Send `fcm_token` to unregister this device from push in the same call.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\",\n  \"fcm_token\": \"fcm-token-example-1234567890abcdef\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/logout",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"Signed out.\"\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/forgot-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ],
+              "query": []
+            },
+            "description": "Emails a reset link (valid 60 minutes, single use) to the dashboard page `/dashboard/reset-password.php`, which app users can use too. Always answers the same, whether or not the email exists. Limit: 3 per 15 minutes per IP + email.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/forgot-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "forgot-password"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"If that email address is registered, a reset link has been sent to it.\"\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/reset-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/reset-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ],
+              "query": []
+            },
+            "description": "Set a new password with the token from the email. Revokes every existing session.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"expired-or-wrong\",\n  \"password\": \"An0ther-pass\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 400",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/auth/reset-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "reset-password"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "400",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"data\": null,\n  \"error\": {\n    \"code\": \"invalid_token\",\n    \"message\": \"This reset link is invalid or has expired. Request a new one.\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile & devices",
+      "item": [
+        {
+          "name": "GET /me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "query": []
+            },
+            "description": "The signed-in user (same shape as `user` in the login response). `must_change_password` is `true` only in production for demo / admin-created accounts; then every endpoint except `/me`, `/me/change-password`, `/devices` and `/heartbeat` answers `403 password_change_required`.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 19,\n    \"full_name\": \"Jane Student\",\n    \"email\": \"jane@example.com\",\n    \"phone\": \"+256772100200\",\n    \"status\": \"active\",\n    \"email_verified\": false,\n    \"must_change_password\": false,\n    \"roles\": [\n      \"student\"\n    ],\n    \"permissions\": [\n      \"facility.view\",\n      \"case.create\",\n      \"... (3 more)\"\n    ],\n    \"facility_id\": null,\n    \"student\": {\n      \"student_reg_no\": \"2026/BSE/001/PS\",\n      \"emergency_contact_name\": \"Mary Student\",\n      \"emergency_contact_phone\": \"+256772100201\"\n    },\n    \"doctor\": null\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /me",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ],
+              "query": []
+            },
+            "description": "Update own name and phone; students also `student_reg_no`, `emergency_contact_name`, `emergency_contact_phone`.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jane Student\",\n  \"phone\": \"+256772100200\",\n  \"student_reg_no\": \"2026/BSE/001/PS\",\n  \"emergency_contact_name\": \"Mary Student\",\n  \"emergency_contact_phone\": \"+256772100201\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 19,\n    \"full_name\": \"Jane Student\",\n    \"email\": \"jane@example.com\",\n    \"phone\": \"+256772100200\",\n    \"status\": \"active\",\n    \"email_verified\": false,\n    \"must_change_password\": false,\n    \"roles\": [\n      \"student\"\n    ],\n    \"permissions\": [\n      \"facility.view\",\n      \"case.create\",\n      \"... (3 more)\"\n    ],\n    \"facility_id\": null,\n    \"student\": {\n      \"student_reg_no\": \"2026/BSE/001/PS\",\n      \"emergency_contact_name\": \"Mary Student\",\n      \"emergency_contact_phone\": \"+256772100201\"\n    },\n    \"doctor\": null\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /me/change-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me",
+                "change-password"
+              ],
+              "query": []
+            },
+            "description": "Change the password. All other sessions are ended and a fresh token pair is returned.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"Passw0rd!\",\n  \"new_password\": \"N3w-passw0rd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/me/change-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "me",
+                    "change-password"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"tokens\": {\n      \"token_type\": \"Bearer\",\n      \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n      \"expires_in\": 900,\n      \"refresh_token\": \"be4f7bc50ab31eb5...\",\n      \"refresh_expires_in\": 2592000\n    },\n    \"user\": {\n      \"id\": 19,\n      \"full_name\": \"Jane Student\",\n      \"email\": \"jane@example.com\",\n      \"phone\": \"+256772100200\",\n      \"status\": \"active\",\n      \"email_verified\": false,\n      \"must_change_password\": false,\n      \"roles\": [\n        \"student\"\n      ],\n      \"permissions\": [\n        \"facility.view\",\n        \"case.create\",\n        \"... (3 more)\"\n      ],\n      \"facility_id\": null,\n      \"student\": {\n        \"student_reg_no\": \"2026/BSE/001/PS\",\n        \"emergency_contact_name\": \"Mary Student\",\n        \"emergency_contact_phone\": \"+256772100201\"\n      },\n      \"doctor\": null\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success && j.data && j.data.tokens) {",
+                  "  pm.collectionVariables.set('access_token', j.data.tokens.access_token);",
+                  "  pm.collectionVariables.set('refresh_token', j.data.tokens.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /devices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices"
+              ],
+              "query": []
+            },
+            "description": "Register (or refresh) this device's FCM token. `platform`: `android`, `ios` or `web`. A token moves to the new user when someone else signs in on the same phone.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"fcm-token-example-1234567890abcdef\",\n  \"platform\": \"android\",\n  \"device_name\": \"Pixel 7\",\n  \"app_version\": \"1.0.0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 201",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/devices",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "devices"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"registered\": true\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /devices/{token}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/devices/{{fcm_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "devices",
+                "{{fcm_token}}"
+              ],
+              "query": []
+            },
+            "description": "Unregister a push token (URL-encode it).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/devices/{{fcm_token}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "devices",
+                    "{{fcm_token}}"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"removed\": true\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/heartbeat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "heartbeat"
+              ],
+              "query": []
+            },
+            "description": "Sent by the app every 10 minutes while open and on resume. For verified clinicians it keeps `available` / `on_call` from expiring to `unknown` after `AVAILABILITY_TIMEOUT_HOURS`.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/heartbeat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "heartbeat"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"server_time\": \"2026-11-14 12:59:14\",\n    \"availability\": {\n      \"status\": \"on_call\",\n      \"source\": \"manual\",\n      \"last_heartbeat_at\": \"2026-11-14 12:59:14\",\n      \"expires_at\": \"2026-11-14 16:59:14\",\n      \"timeout_hours\": 4,\n      \"updated_at\": \"2026-11-14 12:59:14\",\n      \"allowed\": [\n        \"available\",\n        \"on_call\",\n        \"... (1 more)\"\n      ]\n    },\n    \"unread_notifications\": 0\n  },\n  \"error\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "GET /facilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/facilities?lat=-0.6152&lng=30.6582&service=trauma&radius_km=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "facilities"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "-0.6152"
+                },
+                {
+                  "key": "lng",
+                  "value": "30.6582"
+                },
+                {
+                  "key": "service",
+                  "value": "trauma"
+                },
+                {
+                  "key": "radius_km",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Approved facilities for the map, nearest first. Query: `lat`, `lng` (default: MUST campus), `service` (service key), `radius_km`, `page`, `per_page` (default 100). Only facility data: clinician **counts**, never names. `marker`: `green` (2+ available), `amber` (1 available or on call only), `grey` (closed, emergency unit closed or nobody available).",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/facilities?lat=-0.6152&lng=30.6582&service=trauma&radius_km=10",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "facilities"
+                  ],
+                  "query": [
+                    {
+                      "key": "lat",
+                      "value": "-0.6152"
+                    },
+                    {
+                      "key": "lng",
+                      "value": "30.6582"
+                    },
+                    {
+                      "key": "service",
+                      "value": "trauma"
+                    },
+                    {
+                      "key": "radius_km",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 1,\n        \"name\": \"DEMO - Campus Referral Hospital\",\n        \"type\": \"hospital\",\n        \"district\": \"Mbarara\",\n        \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n        \"lat\": -0.6168,\n        \"lng\": 30.6589,\n        \"emergency_phone\": \"+256700000101\",\n        \"is_24_7\": true,\n        \"is_open\": true,\n        \"emergency_unit_open\": true,\n        \"beds_available\": 12,\n        \"ambulance_available\": true,\n        \"distance_km\": 0.19,\n        \"available_doctors\": 2,\n        \"on_call_doctors\": 1,\n        \"marker\": \"green\",\n        \"services\": [\n          {\n            \"key\": \"general\",\n            \"name\": \"General\"\n          },\n          {\n            \"key\": \"maternity\",\n            \"name\": \"Maternity\"\n          },\n          \"... (6 more)\"\n        ]\n      },\n      {\n        \"id\": 4,\n        \"name\": \"DEMO - Kihumuro Medical Centre\",\n        \"type\": \"hospital\",\n        \"district\": \"Mbarara\",\n        \"address\": \"Near MUST Kihumuro campus, Mbarara-Bushenyi Road\",\n        \"lat\": -0.5853,\n        \"lng\": 30.6079,\n        \"emergency_phone\": \"+256700000104\",\n        \"is_24_7\": true,\n        \"is_open\": true,\n        \"emergency_unit_open\": true,\n        \"beds_available\": 8,\n        \"ambulance_available\": true,\n        \"distance_km\": 6.51,\n        \"available_doctors\": 1,\n        \"on_call_doctors\": 0,\n        \"marker\": \"amber\",\n        \"services\": [\n          {\n            \"key\": \"general\",\n            \"name\": \"General\"\n          },\n          {\n            \"key\": \"trauma\",\n            \"name\": \"Trauma\"\n          },\n          \"... (3 more)\"\n        ]\n      }\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 100,\n      \"total\": 2,\n      \"total_pages\": 1\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /facilities/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/facilities/1?lat=-0.6152&lng=30.6582",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "facilities",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "-0.6152"
+                },
+                {
+                  "key": "lng",
+                  "value": "30.6582"
+                }
+              ]
+            },
+            "description": "One approved facility with its weekly hours. Optional `lat`/`lng` for the distance.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/facilities/1?lat=-0.6152&lng=30.6582",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "facilities",
+                    "1"
+                  ],
+                  "query": [
+                    {
+                      "key": "lat",
+                      "value": "-0.6152"
+                    },
+                    {
+                      "key": "lng",
+                      "value": "30.6582"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"DEMO - Campus Referral Hospital\",\n    \"type\": \"hospital\",\n    \"district\": \"Mbarara\",\n    \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n    \"lat\": -0.6168,\n    \"lng\": 30.6589,\n    \"emergency_phone\": \"+256700000101\",\n    \"is_24_7\": true,\n    \"is_open\": true,\n    \"emergency_unit_open\": true,\n    \"beds_available\": 12,\n    \"ambulance_available\": true,\n    \"distance_km\": 0.19,\n    \"available_doctors\": 2,\n    \"on_call_doctors\": 1,\n    \"marker\": \"green\",\n    \"services\": [\n      {\n        \"key\": \"general\",\n        \"name\": \"General\"\n      },\n      {\n        \"key\": \"maternity\",\n        \"name\": \"Maternity\"\n      },\n      \"... (6 more)\"\n    ],\n    \"hours\": []\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /facilities/approved-list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/facilities/approved-list?q=kakoba",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "facilities",
+                "approved-list"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "kakoba"
+                }
+              ]
+            },
+            "description": "Approved facilities for the clinician sign-up dropdown. Optional `q` searches the name.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/facilities/approved-list?q=kakoba",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "facilities",
+                    "approved-list"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "kakoba"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 2,\n        \"name\": \"DEMO - Kakoba Health Centre\",\n        \"type\": \"health_centre\",\n        \"district\": \"Mbarara\"\n      }\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 200,\n      \"total\": 1,\n      \"total_pages\": 1\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /services",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/services",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "services"
+              ],
+              "query": []
+            },
+            "description": "Services offered by facilities (also the clinician specialties).",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/services",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "services"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    {\n      \"id\": 2,\n      \"key\": \"maternity\",\n      \"name\": \"Maternity\"\n    },\n    \"... (7 more)\"\n  ],\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /triage/categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/triage/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "triage",
+                "categories"
+              ],
+              "query": []
+            },
+            "description": "Emergency categories with their yes/no red-flag questions, the emergency numbers to show and the SMS number for offline reports. The app caches this for offline use.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/triage/categories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "triage",
+                    "categories"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"categories\": [\n      {\n        \"id\": 1,\n        \"key\": \"injury_trauma\",\n        \"name\": \"Injury / Trauma\",\n        \"description\": \"Falls, road accidents, sports injuries, burns, cuts\",\n        \"icon\": \"personal_injury\",\n        \"default_service\": \"trauma\",\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"key\": \"heavy_bleeding\",\n            \"text\": \"Is there heavy bleeding that will not stop?\"\n          },\n          {\n            \"id\": 2,\n            \"key\": \"reduced_consciousness\",\n            \"text\": \"Did they pass out, or are they confused or very drowsy?\"\n          },\n          \"... (3 more)\"\n        ]\n      },\n      {\n        \"id\": 2,\n        \"key\": \"breathing_difficulty\",\n        \"name\": \"Breathing Difficulty\",\n        \"description\": \"Shortness of breath, asthma attack, choking\",\n        \"icon\": \"air\",\n        \"default_service\": \"general\",\n        \"questions\": [\n          {\n            \"id\": 6,\n            \"key\": \"cannot_speak\",\n            \"text\": \"Are they too breathless to speak a full sentence?\"\n          },\n          {\n            \"id\": 7,\n            \"key\": \"blue_lips\",\n            \"text\": \"Are their lips or face turning blue or grey?\"\n          },\n          \"... (3 more)\"\n        ]\n      },\n      \"... (10 more)\"\n    ],\n    \"emergency_numbers\": [\n      {\n        \"label\": \"Campus emergency line\",\n        \"number\": \"+256700000999\"\n      },\n      {\n        \"label\": \"National emergency number\",\n        \"number\": \"112\"\n      }\n    ],\n    \"sms_number\": \"+256700000998\"\n  },\n  \"error\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cases (student)",
+      "item": [
+        {
+          "name": "POST /cases",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases"
+              ],
+              "query": []
+            },
+            "description": "Report an emergency. `answers` maps question id to `true`/`false` and must answer every question of the category. `patient_type`: `self` or `other`. `location_source`: `gps` or `manual`. The rule-based triage runs, the case is routed and clinicians are alerted before the response returns. For `critical` cases `show_call_buttons` is `true`. Limit: 3 reports per 10 minutes per student.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 3,\n  \"answers\": {\n    \"11\": true,\n    \"12\": true,\n    \"13\": false,\n    \"14\": false,\n    \"15\": false\n  },\n  \"patient_type\": \"self\",\n  \"description\": \"Sudden chest pain spreading to the left arm\",\n  \"lat\": -0.6152,\n  \"lng\": 30.6582,\n  \"location_source\": \"gps\",\n  \"location_accuracy_m\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 201",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "201",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"case_ref\": \"MSW-20261114-0001\",\n    \"status\": \"pending\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"triage_summary\": [\n      \"Category: Chest Pain (base score 50)\",\n      \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n      \"... (2 more)\"\n    ],\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": false,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:13\",\n    \"assigned_at\": null,\n    \"closed_at\": null,\n    \"cancelled_at\": null,\n    \"can_cancel\": true,\n    \"description\": \"Sudden chest pain spreading to the left arm\",\n    \"answers\": [\n      {\n        \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n        \"answer\": true\n      },\n      {\n        \"question\": \"Are they sweating, feeling sick or short of breath?\",\n        \"answer\": true\n      },\n      \"... (3 more)\"\n    ],\n    \"emergency_numbers\": [\n      {\n        \"label\": \"Campus emergency line\",\n        \"number\": \"+256700000999\"\n      },\n      {\n        \"label\": \"National emergency number\",\n        \"number\": \"112\"\n      }\n    ],\n    \"show_call_buttons\": true,\n    \"assigned_clinician\": null,\n    \"triage\": {\n      \"severity\": \"critical\",\n      \"score\": 100,\n      \"required_service\": \"general\",\n      \"explanation\": [\n        \"Category: Chest Pain (base score 50)\",\n        \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n        \"... (2 more)\"\n      ]\n    }\n  },\n  \"error\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.success) pm.collectionVariables.set('case_id', j.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /cases/mine",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/mine?page=1&per_page=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "mine"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "The student's own cases, newest first (paginated).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/cases/mine?page=1&per_page=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "mine"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 1,\n        \"case_ref\": \"MSW-20261114-0001\",\n        \"status\": \"pending\",\n        \"severity\": \"critical\",\n        \"category\": \"Chest Pain\",\n        \"facility\": \"DEMO - Campus Referral Hospital\",\n        \"created_at\": \"2026-11-14 12:59:13\",\n        \"closed_at\": null,\n        \"is_open\": true\n      }\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 20,\n      \"total\": 1,\n      \"total_pages\": 1\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /cases/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{case_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{case_id}}"
+              ],
+              "query": []
+            },
+            "description": "Case detail with timeline. What is included depends on who asks: the description, answers and student identity only for the student, the **assigned** clinician, the facility admin of the assigned facility and the Super Admin. A clinician who was only alerted sees the case without them. Students never see the clinician's name or phone. Records outside the caller's scope answer `404`. Every view by staff is written to the audit log.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/cases/{{case_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{case_id}}"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"case_ref\": \"MSW-20261114-0001\",\n    \"status\": \"pending\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"triage_summary\": [\n      \"Category: Chest Pain (base score 50)\",\n      \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n      \"... (2 more)\"\n    ],\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": false,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:13\",\n    \"assigned_at\": null,\n    \"closed_at\": null,\n    \"cancelled_at\": null,\n    \"can_cancel\": true,\n    \"cancel_reason\": null,\n    \"my_response\": \"pending\",\n    \"awaiting_my_response\": true,\n    \"respond_by\": \"2026-11-14 13:00:13\",\n    \"is_mine\": false,\n    \"next_statuses\": [],\n    \"timeline\": [\n      {\n        \"event\": \"created\",\n        \"from\": null,\n        \"to\": \"pending\",\n        \"facility\": null,\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      {\n        \"event\": \"routed\",\n        \"from\": \"pending\",\n        \"to\": \"pending\",\n        \"facility\": \"DEMO - Campus Referral Hospital\",\n        \"created_at\": \"2026-11-14 12:59:13\"\n      }\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /cases/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{case_id}}/cancel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{case_id}}",
+                "cancel"
+              ],
+              "query": []
+            },
+            "description": "Cancel own case while it is `pending` or `unassigned_alert`. Alerted clinicians are told.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Feeling better\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/cases/{{case_id}}/cancel",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{case_id}}",
+                    "cancel"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 2,\n    \"case_ref\": \"MSW-20261114-0002\",\n    \"status\": \"cancelled\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"triage_summary\": [\n      \"Category: Chest Pain (base score 50)\",\n      \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n      \"... (2 more)\"\n    ],\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": false,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:14\",\n    \"assigned_at\": null,\n    \"closed_at\": null,\n    \"cancelled_at\": \"2026-11-14 12:59:14\",\n    \"can_cancel\": false,\n    \"description\": null,\n    \"answers\": [\n      {\n        \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n        \"answer\": true\n      },\n      {\n        \"question\": \"Are they sweating, feeling sick or short of breath?\",\n        \"answer\": true\n      },\n      \"... (3 more)\"\n    ],\n    \"emergency_numbers\": [\n      {\n        \"label\": \"Campus emergency line\",\n        \"number\": \"+256700000999\"\n      },\n      {\n        \"label\": \"National emergency number\",\n        \"number\": \"112\"\n      }\n    ],\n    \"show_call_buttons\": true,\n    \"assigned_clinician\": null\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /cases/{id}/status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cases/{{case_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cases",
+                "{{case_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "description": "Lightweight poll used every 5 seconds by the tracking screen. It also runs the escalation check (and the 30-second SMS fallback) for this case, so escalation continues if cron is late. Never includes the description.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/cases/{{case_id}}/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "cases",
+                    "{{case_id}}",
+                    "status"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"case_ref\": \"MSW-20261114-0001\",\n    \"status\": \"pending\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": false,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:13\",\n    \"assigned_at\": null,\n    \"closed_at\": null,\n    \"cancelled_at\": null,\n    \"can_cancel\": true,\n    \"emergency_numbers\": [\n      {\n        \"label\": \"Campus emergency line\",\n        \"number\": \"+256700000999\"\n      },\n      {\n        \"label\": \"National emergency number\",\n        \"number\": \"112\"\n      }\n    ],\n    \"show_call_buttons\": true,\n    \"assigned_clinician\": null,\n    \"timeline\": [\n      {\n        \"event\": \"created\",\n        \"from\": null,\n        \"to\": \"pending\",\n        \"facility\": null,\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      {\n        \"event\": \"routed\",\n        \"from\": \"pending\",\n        \"to\": \"pending\",\n        \"facility\": \"DEMO - Campus Referral Hospital\",\n        \"created_at\": \"2026-11-14 12:59:13\"\n      }\n    ],\n    \"server_time\": \"2026-11-14 12:59:13\"\n  },\n  \"error\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clinician",
+      "item": [
+        {
+          "name": "GET /doctor/availability",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/availability",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "availability"
+              ],
+              "query": []
+            },
+            "description": "Own availability, when it expires to `unknown`, and the facility capacity flags. Unverified clinicians get `403 doctor_not_verified` on every `/doctor/...` endpoint.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/doctor/availability",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "availability"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"status\": \"available\",\n    \"source\": \"manual\",\n    \"last_heartbeat_at\": \"2026-11-14 12:59:12\",\n    \"expires_at\": \"2026-11-14 16:59:12\",\n    \"timeout_hours\": 4,\n    \"updated_at\": \"2026-11-14 12:59:12\",\n    \"allowed\": [\n      \"available\",\n      \"on_call\",\n      \"... (1 more)\"\n    ],\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"emergency_unit_open\": true,\n      \"beds_available\": 12,\n      \"ambulance_available\": true\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /doctor/availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/availability",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "availability"
+              ],
+              "query": []
+            },
+            "description": "One-tap status: `available`, `on_call` or `off_duty` (`busy` and `unknown` are set by the system). Refused while the clinician has an active case.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"on_call\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{base_url}}/doctor/availability",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "availability"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"status\": \"on_call\",\n    \"source\": \"manual\",\n    \"last_heartbeat_at\": \"2026-11-14 12:59:14\",\n    \"expires_at\": \"2026-11-14 16:59:14\",\n    \"timeout_hours\": 4,\n    \"updated_at\": \"2026-11-14 12:59:14\",\n    \"allowed\": [\n      \"available\",\n      \"on_call\",\n      \"... (1 more)\"\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /doctor/shifts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/shifts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "shifts"
+              ],
+              "query": []
+            },
+            "description": "Weekly schedule (1 = Monday ... 7 = Sunday).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/doctor/shifts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "shifts"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"shifts\": [\n      {\n        \"id\": 6,\n        \"weekday\": 1,\n        \"starts_at\": \"08:00\",\n        \"ends_at\": \"17:00\",\n        \"is_active\": true\n      },\n      {\n        \"id\": 7,\n        \"weekday\": 5,\n        \"starts_at\": \"22:00\",\n        \"ends_at\": \"06:00\",\n        \"is_active\": true\n      }\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /doctor/shifts",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/shifts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "shifts"
+              ],
+              "query": []
+            },
+            "description": "Replace the weekly schedule. An end time earlier than the start time is an overnight shift. Cron sets `available` at shift start and `off_duty` at shift end unless the clinician changed the status manually during that shift.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shifts\": [\n    {\n      \"weekday\": 1,\n      \"starts_at\": \"08:00\",\n      \"ends_at\": \"17:00\",\n      \"is_active\": true\n    },\n    {\n      \"weekday\": 5,\n      \"starts_at\": \"22:00\",\n      \"ends_at\": \"06:00\",\n      \"is_active\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{base_url}}/doctor/shifts",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "shifts"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"shifts\": [\n      {\n        \"id\": 6,\n        \"weekday\": 1,\n        \"starts_at\": \"08:00\",\n        \"ends_at\": \"17:00\",\n        \"is_active\": true\n      },\n      {\n        \"id\": 7,\n        \"weekday\": 5,\n        \"starts_at\": \"22:00\",\n        \"ends_at\": \"06:00\",\n        \"is_active\": true\n      }\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /doctor/cases",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/cases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "cases"
+              ],
+              "query": []
+            },
+            "description": "Without `status`: `incoming` (alerts waiting for this clinician, with `respond_by`), `active` and the first page of `history`. With `?status=incoming|active|history`: one paginated list. No free text or student identity in the lists.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/doctor/cases",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "cases"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"incoming\": [\n      {\n        \"id\": 1,\n        \"case_ref\": \"MSW-20261114-0001\",\n        \"status\": \"pending\",\n        \"severity\": \"critical\",\n        \"category\": \"Chest Pain\",\n        \"patient_type\": \"self\",\n        \"lat\": -0.6152,\n        \"lng\": 30.6582,\n        \"distance_km\": 0.19,\n        \"my_response\": \"pending\",\n        \"respond_by\": \"2026-11-14 13:00:13\",\n        \"created_at\": \"2026-11-14 12:59:13\",\n        \"assigned_at\": null,\n        \"closed_at\": null\n      }\n    ],\n    \"active\": [],\n    \"history\": {\n      \"items\": [],\n      \"pagination\": {\n        \"page\": 1,\n        \"per_page\": 20,\n        \"total\": 0,\n        \"total_pages\": 1\n      }\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /doctor/cases/{id}/accept",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/cases/{{case_id}}/accept",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "cases",
+                "{{case_id}}",
+                "accept"
+              ],
+              "query": []
+            },
+            "description": "Accept an alert. Atomic: `UPDATE ... WHERE status = 'pending'` with a row-count check in a transaction, so when two clinicians accept at the same moment exactly one wins and the other gets `409 already_taken`. The winner becomes `busy` and receives the full case.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/doctor/cases/{{case_id}}/accept",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "cases",
+                    "{{case_id}}",
+                    "accept"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"case_ref\": \"MSW-20261114-0001\",\n    \"status\": \"assigned\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"triage_summary\": [\n      \"Category: Chest Pain (base score 50)\",\n      \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n      \"... (2 more)\"\n    ],\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": true,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:13\",\n    \"assigned_at\": \"2026-11-14 12:59:14\",\n    \"closed_at\": null,\n    \"cancelled_at\": null,\n    \"can_cancel\": false,\n    \"description\": \"Sudden chest pain spreading to the left arm\",\n    \"answers\": [\n      {\n        \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n        \"answer\": true\n      },\n      {\n        \"question\": \"Are they sweating, feeling sick or short of breath?\",\n        \"answer\": true\n      },\n      \"... (3 more)\"\n    ],\n    \"cancel_reason\": null,\n    \"student\": {\n      \"full_name\": \"Jane Student\",\n      \"phone\": \"+256772100200\",\n      \"emergency_contact_name\": \"Mary Student\",\n      \"emergency_contact_phone\": \"+256772100201\"\n    },\n    \"closing_notes\": null,\n    \"ai_suggestion\": {\n      \"category_key\": \"chest_pain\",\n      \"severity\": \"critical\",\n      \"reason\": \"Crushing chest pain.\",\n      \"model\": \"mock-1\",\n      \"latency_ms\": 0,\n      \"suggested_at\": \"2026-11-14 12:59:13\",\n      \"agrees_with_rules\": true\n    },\n    \"triage_explanation\": {\n      \"engine\": \"rules-v1\",\n      \"category\": {\n        \"id\": 3,\n        \"key\": \"chest_pain\",\n        \"name\": \"Chest Pain\"\n      },\n      \"base_score\": 50,\n      \"fired\": [\n        {\n          \"rule_id\": 14,\n          \"question_id\": 11,\n          \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n          \"answer\": \"yes\",\n          \"score\": 30,\n          \"min_severity\": \"critical\",\n          \"service_override\": null,\n          \"explanation\": \"Chest pain spreading to arm, jaw, neck or back\"\n        },\n        {\n          \"rule_id\": 15,\n          \"question_id\": 12,\n          \"question\": \"Are they sweating, feeling sick or short of breath?\",\n          \"answer\": \"yes\",\n          \"score\": 30,\n          \"min_severity\": \"critical\",\n          \"service_override\": null,\n          \"explanation\": \"Chest pain with sweating, nausea or breathlessness\"\n        }\n      ],\n      \"total_score\": 100,\n      \"thresholds\": {\n        \"critical\": 80,\n        \"urgent\": 50,\n        \"moderate\": 25\n      },\n      \"score_severity\": \"critical\",\n      \"floor_severity\": \"critical\",\n      \"severity\": \"critical\",\n      \"required_service\": \"general\",\n      \"summary\": [\n        \"Category: Chest Pain (base score 50)\",\n        \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n        \"... (2 more)\"\n      ]\n    },\n    \"my_response\": \"accepted\",\n    \"awaiting_my_response\": false,\n    \"respond_by\": null,\n    \"is_mine\": true,\n    \"next_statuses\": [\n      \"en_route\",\n      \"patient_arrived\",\n      \"... (2 more)\"\n    ],\n    \"timeline\": [\n      {\n        \"event\": \"created\",\n        \"from\": null,\n        \"to\": \"pending\",\n        \"facility\": null,\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      {\n        \"event\": \"routed\",\n        \"from\": \"pending\",\n        \"to\": \"pending\",\n        \"facility\": \"DEMO - Campus Referral Hospital\",\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      \"... (1 more)\"\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /doctor/cases/{id}/decline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/cases/{{case_id}}/decline",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "cases",
+                "{{case_id}}",
+                "decline"
+              ],
+              "query": []
+            },
+            "description": "Decline with an optional reason. When every clinician alerted at that facility has declined, the case moves to the next facility at once (`escalated: true`).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"In theatre\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/doctor/cases/{{case_id}}/decline",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "cases",
+                    "{{case_id}}",
+                    "decline"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"declined\": true,\n    \"escalated\": false\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /doctor/cases/{id}/status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor/cases/{{case_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor",
+                "cases",
+                "{{case_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "description": "Assigned clinician only. `status`: `en_route`, `patient_arrived`, `in_treatment` or `closed` (forward only). `notes` become the closing notes when closing. Closing returns the clinician to their previous availability. The student is notified of every change.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"en_route\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/doctor/cases/{{case_id}}/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "cases",
+                    "{{case_id}}",
+                    "status"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"case_ref\": \"MSW-20261114-0001\",\n    \"status\": \"en_route\",\n    \"severity\": \"critical\",\n    \"triage_score\": 100,\n    \"category\": {\n      \"id\": 3,\n      \"key\": \"chest_pain\",\n      \"name\": \"Chest Pain\"\n    },\n    \"required_service\": {\n      \"key\": \"general\",\n      \"name\": \"General\"\n    },\n    \"triage_summary\": [\n      \"Category: Chest Pain (base score 50)\",\n      \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n      \"... (2 more)\"\n    ],\n    \"patient_type\": \"self\",\n    \"lat\": -0.6152,\n    \"lng\": 30.6582,\n    \"location_source\": \"gps\",\n    \"escalation_round\": 1,\n    \"assigned\": true,\n    \"facility\": {\n      \"id\": 1,\n      \"name\": \"DEMO - Campus Referral Hospital\",\n      \"type\": \"hospital\",\n      \"emergency_phone\": \"+256700000101\",\n      \"address\": \"Near MUST town campus, Kabale Road, Mbarara\",\n      \"lat\": -0.6168,\n      \"lng\": 30.6589,\n      \"distance_km\": 0.19\n    },\n    \"created_at\": \"2026-11-14 12:59:13\",\n    \"assigned_at\": \"2026-11-14 12:59:14\",\n    \"closed_at\": null,\n    \"cancelled_at\": null,\n    \"can_cancel\": false,\n    \"description\": \"Sudden chest pain spreading to the left arm\",\n    \"answers\": [\n      {\n        \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n        \"answer\": true\n      },\n      {\n        \"question\": \"Are they sweating, feeling sick or short of breath?\",\n        \"answer\": true\n      },\n      \"... (3 more)\"\n    ],\n    \"cancel_reason\": null,\n    \"student\": {\n      \"full_name\": \"Jane Student\",\n      \"phone\": \"+256772100200\",\n      \"emergency_contact_name\": \"Mary Student\",\n      \"emergency_contact_phone\": \"+256772100201\"\n    },\n    \"closing_notes\": null,\n    \"ai_suggestion\": {\n      \"category_key\": \"chest_pain\",\n      \"severity\": \"critical\",\n      \"reason\": \"Crushing chest pain.\",\n      \"model\": \"mock-1\",\n      \"latency_ms\": 0,\n      \"suggested_at\": \"2026-11-14 12:59:13\",\n      \"agrees_with_rules\": true\n    },\n    \"triage_explanation\": {\n      \"engine\": \"rules-v1\",\n      \"category\": {\n        \"id\": 3,\n        \"key\": \"chest_pain\",\n        \"name\": \"Chest Pain\"\n      },\n      \"base_score\": 50,\n      \"fired\": [\n        {\n          \"rule_id\": 14,\n          \"question_id\": 11,\n          \"question\": \"Is the pain spreading to the arm, jaw, neck or back?\",\n          \"answer\": \"yes\",\n          \"score\": 30,\n          \"min_severity\": \"critical\",\n          \"service_override\": null,\n          \"explanation\": \"Chest pain spreading to arm, jaw, neck or back\"\n        },\n        {\n          \"rule_id\": 15,\n          \"question_id\": 12,\n          \"question\": \"Are they sweating, feeling sick or short of breath?\",\n          \"answer\": \"yes\",\n          \"score\": 30,\n          \"min_severity\": \"critical\",\n          \"service_override\": null,\n          \"explanation\": \"Chest pain with sweating, nausea or breathlessness\"\n        }\n      ],\n      \"total_score\": 100,\n      \"thresholds\": {\n        \"critical\": 80,\n        \"urgent\": 50,\n        \"moderate\": 25\n      },\n      \"score_severity\": \"critical\",\n      \"floor_severity\": \"critical\",\n      \"severity\": \"critical\",\n      \"required_service\": \"general\",\n      \"summary\": [\n        \"Category: Chest Pain (base score 50)\",\n        \"Chest pain spreading to arm, jaw, neck or back (+30, at least critical)\",\n        \"... (2 more)\"\n      ]\n    },\n    \"my_response\": \"accepted\",\n    \"awaiting_my_response\": false,\n    \"respond_by\": null,\n    \"is_mine\": true,\n    \"next_statuses\": [\n      \"patient_arrived\",\n      \"in_treatment\",\n      \"... (1 more)\"\n    ],\n    \"timeline\": [\n      {\n        \"event\": \"created\",\n        \"from\": null,\n        \"to\": \"pending\",\n        \"facility\": null,\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      {\n        \"event\": \"routed\",\n        \"from\": \"pending\",\n        \"to\": \"pending\",\n        \"facility\": \"DEMO - Campus Referral Hospital\",\n        \"created_at\": \"2026-11-14 12:59:13\"\n      },\n      \"... (2 more)\"\n    ]\n  },\n  \"error\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "GET /notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications?page=1&per_page=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "The in-app inbox (source of truth for every notification), newest first. `?unread=1` for unread only. Paginated.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/notifications?page=1&per_page=5",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "notifications"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 8,\n        \"type\": \"case_status_update\",\n        \"title\": \"Case closed\",\n        \"body\": \"Case MSW-20261114-0001 has been closed by DEMO - Campus Referral Hospital. We wish you a quick recovery.\",\n        \"data\": {\n          \"case_id\": 1,\n          \"case_ref\": \"MSW-20261114-0001\",\n          \"severity\": \"critical\",\n          \"status\": \"closed\",\n          \"facility_name\": \"DEMO - Campus Referral Hospital\"\n        },\n        \"case_id\": 1,\n        \"read\": false,\n        \"read_at\": null,\n        \"created_at\": \"2026-11-14 12:59:14\"\n      },\n      {\n        \"id\": 7,\n        \"type\": \"case_status_update\",\n        \"title\": \"Help is on the way\",\n        \"body\": \"The team at DEMO - Campus Referral Hospital is on the way for case MSW-20261114-0001.\",\n        \"data\": {\n          \"case_id\": 1,\n          \"case_ref\": \"MSW-20261114-0001\",\n          \"severity\": \"critical\",\n          \"status\": \"en_route\",\n          \"facility_name\": \"DEMO - Campus Referral Hospital\"\n        },\n        \"case_id\": 1,\n        \"read\": false,\n        \"read_at\": null,\n        \"created_at\": \"2026-11-14 12:59:14\"\n      },\n      \"... (1 more)\"\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 5,\n      \"total\": 3,\n      \"total_pages\": 1\n    }\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /notifications/unread-count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/unread-count",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "unread-count"
+              ],
+              "query": []
+            },
+            "description": "Badge count.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/notifications/unread-count",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "notifications",
+                    "unread-count"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"unread\": 3\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /notifications/{id}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/{{notification_id}}/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "{{notification_id}}",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "Mark one notification as read. Reading a `case_new` alert also stops its 30-second SMS fallback.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/notifications/{{notification_id}}/read",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "notifications",
+                    "{{notification_id}}",
+                    "read"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"read\": true,\n    \"unread\": 2\n  },\n  \"error\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /notifications/read-all",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/read-all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "read-all"
+              ],
+              "query": []
+            },
+            "description": "Mark every notification as read.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Example 200",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/notifications/read-all",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "notifications",
+                    "read-all"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "200",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"marked\": 2,\n    \"unread\": 0\n  },\n  \"error\": null\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    },
+    {
+      "key": "case_id",
+      "value": "1"
+    },
+    {
+      "key": "notification_id",
+      "value": "1"
+    },
+    {
+      "key": "fcm_token",
+      "value": "fcm-token-example-1234567890abcdef"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# =============================================================================
+# Musawo - Apache configuration for the web root (public/)
+# =============================================================================
+Options -Indexes
+DirectoryIndex index.php
+
+# --- Security headers ---------------------------------------------------------
+# Dashboard pages send their own Content-Security-Policy with a script nonce
+# from PHP (send_security_headers). The fallback below covers static files.
+<IfModule mod_headers.c>
+    # "set" (not "always set") replaces the same headers sent by PHP instead of duplicating them
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header setifempty Content-Security-Policy "default-src 'self'; frame-ancestors 'self'"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    Header always unset X-Powered-By
+</IfModule>
+
+# --- Never serve dotfiles (.env, .git, .htaccess) or backup files ---------------
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.|\.(sql|log|ini|bak|sh|lock|md)$|^composer\.json$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pass the Authorization header to PHP (needed on CGI / FastCGI hosts)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block any path segment that starts with a dot
+    RewriteRule (^|/)\. - [F,L]
+
+    # REST API: everything under /api/v1/ goes to the single front file
+    RewriteRule ^api/v1/(.*)$ api/v1/index.php [QSA,L]
+</IfModule>
+
+# --- Uploads are never stored in the web root; no PHP may run from assets/ -----
+<IfModule mod_rewrite.c>
+    RewriteRule ^assets/.*\.php$ - [F,L]
+</IfModule>
+
+# --- Compression and caching for static assets ---------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

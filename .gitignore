@@ -1,0 +1,20 @@
+# Server
+musawo-server/.env
+musawo-server/vendor/
+musawo-server/storage/logs/*
+musawo-server/storage/cache/*
+musawo-server/storage/uploads/doctor_docs/*
+musawo-server/storage/*.json
+!musawo-server/storage/**/.gitkeep
+!musawo-server/storage/**/.htaccess
+# App
+musawo_app/.dart_tool/
+musawo_app/build/
+musawo_app/.flutter-plugins
+musawo_app/.flutter-plugins-dependencies
+musawo_app/android/key.properties
+musawo_app/android/app/google-services.json
+musawo_app/ios/Runner/GoogleService-Info.plist
+*.jks
+*.keystore
+.DS_Store

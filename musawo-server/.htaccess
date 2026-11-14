@@ -1,0 +1,23 @@
+# =============================================================================
+# Musawo - project root.
+#
+# The web server's document root should be the public/ folder. This file is a
+# fallback for shared hosts where the document root cannot be changed (for
+# example the main domain's public_html on cPanel): it forwards every request
+# into public/ and blocks direct access to everything else (.env, includes/,
+# storage/, database/, vendor/ ...).
+# =============================================================================
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>

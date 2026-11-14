@@ -1,0 +1,8 @@
+/.env
+/vendor/
+/storage/logs/*
+/storage/cache/*
+/storage/uploads/doctor_docs/*
+/storage/*.json
+!/storage/**/.gitkeep
+!/storage/**/.htaccess
