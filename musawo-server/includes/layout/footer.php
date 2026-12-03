@@ -7,11 +7,17 @@
  *   $pageScripts (array)   extra script files under /assets/js, e.g. ['board.js']
  */
 $bare = $bare ?? false;
+$authSplit = $bare && ($authSplit ?? false);
 $pageData = $pageData ?? [];
 $pageScripts = $pageScripts ?? [];
 $cdn = 'https://cdn.jsdelivr.net/npm';
 ?>
-<?php if ($bare): ?>
+<?php if ($authSplit): ?>
+            <p class="text-muted small mt-4 mb-0">Musawo &middot; Mbarara University of Science and Technology</p>
+        </div>
+    </main>
+</div>
+<?php elseif ($bare): ?>
     <p class="text-center text-muted small mt-4 mb-0">Musawo &middot; Mbarara University of Science and Technology</p>
 </main>
 <?php else: ?>

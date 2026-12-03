@@ -33,11 +33,18 @@ if (is_post()) {
 }
 $pageTitle = 'Clinician sign-up';
 $bare = true;
+$heroBanner = [
+    'variant' => 'clinician',
+    'icon' => 'bi-person-badge',
+    'eyebrow' => 'For clinicians',
+    'title' => 'Sign up as a clinician',
+    'text' => 'Your facility verifies your practising licence. After that, set yourself available and accept emergency cases from your phone or this dashboard.',
+    'steps' => [['bi-shield-check', 'Licence verified'], ['bi-toggle-on', 'Set availability'], ['bi-bell', 'Get case alerts']],
+];
 require MUSAWO_ROOT . '/includes/layout/header.php';
 ?>
 <div class="card" style="max-width:760px;margin:0 auto"><div class="card-body p-3 p-md-4">
-    <h1 class="h4">Sign up as a clinician</h1>
-    <p class="text-muted">Your facility verifies your practising licence before you can receive emergency cases.</p>
+    <h2 class="h5 mb-3">Your details</h2>
     <?php if (isset($errors['form'])): ?><div class="alert alert-danger"><?= e($errors['form']) ?></div><?php elseif ($errors): ?><div class="alert alert-danger">Please correct the highlighted fields.</div><?php endif; ?>
     <form method="post" enctype="multipart/form-data" novalidate>
         <?= csrf_field() ?>

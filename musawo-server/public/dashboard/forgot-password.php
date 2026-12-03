@@ -25,6 +25,7 @@ if (is_post()) {
 }
 $pageTitle = 'Forgot password';
 $bare = true;
+$authSplit = true;
 require MUSAWO_ROOT . '/includes/layout/header.php';
 ?>
 <div class="card auth-card"><div class="card-body p-4">
