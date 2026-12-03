@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" style="font-family:'Plus Jakarta Sans',Arial,sans-serif">
+<rect width="1200" height="1000" fill="#fff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#1f2d2b">Musawo use case diagram</text>
+<rect x="240" y="64" width="720" height="910" rx="10" fill="#f8fbfa" stroke="#115e59" stroke-width="1.5"/>
+<text x="600" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59">Musawo system</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b68"/></marker></defs>
+<ellipse cx="410" cy="130" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="135" text-anchor="middle" font-size="14" fill="#1f2d2b">Register and sign in</text>
+<ellipse cx="410" cy="190" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="195" text-anchor="middle" font-size="14" fill="#1f2d2b">Report emergency</text>
+<ellipse cx="410" cy="250" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="255" text-anchor="middle" font-size="14" fill="#1f2d2b">Track case status</text>
+<ellipse cx="410" cy="310" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="315" text-anchor="middle" font-size="14" fill="#1f2d2b">Cancel case</text>
+<ellipse cx="410" cy="370" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="375" text-anchor="middle" font-size="14" fill="#1f2d2b">View facility map</text>
+<ellipse cx="410" cy="430" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="435" text-anchor="middle" font-size="14" fill="#1f2d2b">Report by SMS (offline)</text>
+<ellipse cx="410" cy="540" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="545" text-anchor="middle" font-size="14" fill="#1f2d2b">Sign up under a facility</text>
+<ellipse cx="410" cy="600" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="605" text-anchor="middle" font-size="14" fill="#1f2d2b">Set availability and shifts</text>
+<ellipse cx="410" cy="660" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="665" text-anchor="middle" font-size="14" fill="#1f2d2b">Accept or decline case</text>
+<ellipse cx="410" cy="720" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="725" text-anchor="middle" font-size="14" fill="#1f2d2b">Update case status</text>
+<ellipse cx="410" cy="860" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="865" text-anchor="middle" font-size="14" fill="#1f2d2b">Escalate unanswered case</text>
+<ellipse cx="410" cy="920" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="410" y="925" text-anchor="middle" font-size="14" fill="#1f2d2b">Expire stale availability</text>
+<ellipse cx="790" cy="470" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="475" text-anchor="middle" font-size="14" fill="#1f2d2b">Register facility</text>
+<ellipse cx="790" cy="530" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="535" text-anchor="middle" font-size="14" fill="#1f2d2b">Verify clinician</text>
+<ellipse cx="790" cy="590" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="595" text-anchor="middle" font-size="14" fill="#1f2d2b">Update capacity</text>
+<ellipse cx="790" cy="650" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="655" text-anchor="middle" font-size="14" fill="#1f2d2b">View reports and export</text>
+<ellipse cx="790" cy="730" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="735" text-anchor="middle" font-size="14" fill="#1f2d2b">Approve facility</text>
+<ellipse cx="790" cy="790" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="795" text-anchor="middle" font-size="14" fill="#1f2d2b">Monitor live case board</text>
+<ellipse cx="790" cy="850" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="855" text-anchor="middle" font-size="14" fill="#1f2d2b">Reassign case</text>
+<ellipse cx="790" cy="910" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="915" text-anchor="middle" font-size="14" fill="#1f2d2b">Manage users and settings</text>
+<ellipse cx="790" cy="160" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="165" text-anchor="middle" font-size="14" fill="#1f2d2b">Triage emergency</text>
+<ellipse cx="790" cy="240" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="245" text-anchor="middle" font-size="14" fill="#1f2d2b">Route to nearest facility</text>
+<ellipse cx="790" cy="320" rx="140" ry="23" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="790" y="325" text-anchor="middle" font-size="14" fill="#1f2d2b">Notify clinicians</text>
+<circle cx="110" cy="232" r="12" fill="none" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="244" x2="110" y2="274" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="92" y1="256" x2="128" y2="256" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="274" x2="96" y2="296" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="274" x2="124" y2="296" stroke="#1f2d2b" stroke-width="2"/>
+<text x="110" y="318" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d2b">Student</text>
+<circle cx="110" cy="592" r="12" fill="none" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="604" x2="110" y2="634" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="92" y1="616" x2="128" y2="616" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="634" x2="96" y2="656" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="634" x2="124" y2="656" stroke="#1f2d2b" stroke-width="2"/>
+<text x="110" y="678" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d2b">Clinician</text>
+<circle cx="110" cy="842" r="12" fill="none" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="854" x2="110" y2="884" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="92" y1="866" x2="128" y2="866" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="884" x2="96" y2="906" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="110" y1="884" x2="124" y2="906" stroke="#1f2d2b" stroke-width="2"/>
+<text x="110" y="928" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d2b">Scheduler (cron)</text>
+<circle cx="1090" cy="522" r="12" fill="none" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="534" x2="1090" y2="564" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1072" y1="546" x2="1108" y2="546" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="564" x2="1076" y2="586" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="564" x2="1104" y2="586" stroke="#1f2d2b" stroke-width="2"/>
+<text x="1090" y="608" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d2b">Facility Admin</text>
+<circle cx="1090" cy="782" r="12" fill="none" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="794" x2="1090" y2="824" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1072" y1="806" x2="1108" y2="806" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="824" x2="1076" y2="846" stroke="#1f2d2b" stroke-width="2"/>
+<line x1="1090" y1="824" x2="1104" y2="846" stroke="#1f2d2b" stroke-width="2"/>
+<text x="1090" y="868" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d2b">Super Admin</text>
+<line x1="132" y1="262" x2="270" y2="130" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="262" x2="270" y2="190" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="262" x2="270" y2="250" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="262" x2="270" y2="310" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="262" x2="270" y2="370" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="262" x2="270" y2="430" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="622" x2="270" y2="540" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="622" x2="270" y2="600" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="622" x2="270" y2="660" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="622" x2="270" y2="720" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="872" x2="270" y2="860" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="132" y1="872" x2="270" y2="920" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="552" x2="930" y2="470" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="552" x2="930" y2="530" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="552" x2="930" y2="590" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="552" x2="930" y2="650" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="812" x2="930" y2="730" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="812" x2="930" y2="790" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="812" x2="930" y2="850" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="1068" y1="812" x2="930" y2="910" stroke="#5b6b68" stroke-width="1.2"/>
+<line x1="540" y1="180" x2="662" y2="166" stroke="#5b6b68" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="560" y="160" font-size="12" fill="#5b6b68">«include»</text>
+<line x1="540" y1="200" x2="662" y2="234" stroke="#5b6b68" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="560" y="232" font-size="12" fill="#5b6b68">«include»</text>
+<line x1="790" y1="263" x2="790" y2="297" stroke="#5b6b68" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="798" y="284" font-size="12" fill="#5b6b68">«include»</text>
+</svg>
