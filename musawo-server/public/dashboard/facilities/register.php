@@ -43,6 +43,16 @@ if (is_post()) {
 $selectedServices = clean_id_list($_POST['services'] ?? []);
 $pageTitle = 'Register a facility';
 $bare = true;
+if (!$done) {
+    $heroBanner = [
+        'variant' => 'facility',
+        'icon' => 'bi-hospital',
+        'eyebrow' => 'For hospitals and clinics',
+        'title' => 'Register your facility on Musawo',
+        'text' => 'Once approved, your facility appears on the student map and starts receiving emergency cases that match its services and opening hours.',
+        'steps' => [['bi-1-circle', 'Register'], ['bi-2-circle', 'Admin approval'], ['bi-3-circle', 'On the map']],
+    ];
+}
 $useMap = true;
 $pageScripts = ['map-picker.js'];
 $pageData = ['center' => default_map_center()];
@@ -57,8 +67,6 @@ require MUSAWO_ROOT . '/includes/layout/header.php';
 </div></div>
 <?php else: ?>
 <div class="card"><div class="card-body p-3 p-md-4">
-    <h1 class="h4">Register a health facility</h1>
-    <p class="text-muted">Registered facilities are reviewed before they appear on the Musawo map or receive emergency cases.</p>
     <?php if (isset($errors['form'])): ?><div class="alert alert-danger"><?= e($errors['form']) ?></div><?php elseif ($errors): ?><div class="alert alert-danger">Please correct the highlighted fields.</div><?php endif; ?>
     <form method="post" novalidate>
         <?= csrf_field() ?>

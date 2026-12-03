@@ -57,6 +57,7 @@ void main() {
         apiClientProvider.overrideWithValue(ApiClient(storage: FakeTokenStorage(), baseUrl: 'https://x.test/api/v1', dio: _dio(adapter))),
       ]));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('login_submit')));
       await tester.tap(find.byKey(const Key('login_submit')));
       await tester.pump();
       expect(find.text('Enter your email address.'), findsOneWidget);
@@ -76,6 +77,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('login_email')), 'student1@musawo.test');
       await tester.enterText(find.byKey(const Key('login_password')), 'wrong-password1');
+      await tester.ensureVisible(find.byKey(const Key('login_submit')));
       await tester.tap(find.byKey(const Key('login_submit')));
       await tester.pumpAndSettle();
       expect(adapter.requests.single.path, '/auth/login');

@@ -10,6 +10,7 @@ if ($userId !== null) {
 }
 $pageTitle = 'Email confirmation';
 $bare = true;
+$authSplit = true;
 require MUSAWO_ROOT . '/includes/layout/header.php';
 ?>
 <div class="card auth-card"><div class="card-body p-4 text-center">

@@ -8,11 +8,16 @@
  *   $bare       (bool)    true for sign-in and public pages (no sidebar)
  *   $useMap     (bool)    load Leaflet
  *   $useCharts  (bool)    load Chart.js
+ *   $authSplit  (bool)    bare pages only: photo panel beside the form (sign-in, password pages)
+ *   $heroBanner (array)   bare pages only: photo banner above the content
+ *                         ['variant' => 'facility'|'clinician', 'icon', 'eyebrow', 'title', 'text', 'steps' => [[icon, label], ...]]
  */
 send_security_headers();
 $pageTitle = $pageTitle ?? 'Musawo';
 $activeNav = $activeNav ?? '';
 $bare = $bare ?? false;
+$authSplit = $bare && ($authSplit ?? false);
+$heroBanner = $bare ? ($heroBanner ?? null) : null;
 $useMap = $useMap ?? false;
 $useCharts = $useCharts ?? false;
 $layoutUser = current_user();
@@ -30,13 +35,34 @@ $cdn = 'https://cdn.jsdelivr.net/npm';
     <link rel="icon" href="<?= e(url('/assets/img/logo.svg')) ?>" type="image/svg+xml">
     <link href="<?= $cdn ?>/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="<?= $cdn ?>/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="<?= $cdn ?>/@fontsource-variable/plus-jakarta-sans@5.3.0/index.css" rel="stylesheet">
 <?php if ($useMap): ?>
     <link href="<?= $cdn ?>/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
 <?php endif; ?>
     <link href="<?= e(url('/assets/css/app.css')) ?>" rel="stylesheet">
 </head>
-<body class="<?= $bare ? 'bare' : 'app' ?>" data-base="<?= e(base_path()) ?>" data-doctor="<?= $layoutIsDoctor ? '1' : '0' ?>" data-signed-in="<?= $layoutUser !== null ? '1' : '0' ?>">
-<?php if ($bare): ?>
+<body class="<?= $bare ? 'bare' : 'app' ?><?= $authSplit ? ' split' : '' ?>" data-base="<?= e(base_path()) ?>" data-doctor="<?= $layoutIsDoctor ? '1' : '0' ?>" data-signed-in="<?= $layoutUser !== null ? '1' : '0' ?>">
+<?php if ($authSplit): ?>
+<div class="auth-split">
+    <section class="auth-hero">
+        <span class="auth-pill"><span class="live-dot on"></span>Live routing across Mbarara facilities</span>
+        <div>
+            <h2>Connecting the campus community to the right doctor, fast.</h2>
+            <p>Musawo triages a student's emergency, finds the nearest open facility with an available clinician, and alerts them in seconds.</p>
+            <div class="auth-features">
+                <div><strong><i class="bi bi-clipboard2-pulse"></i> Rule-based triage</strong><span>12 emergency categories</span></div>
+                <div><strong><i class="bi bi-geo-alt"></i> Nearest facility</strong><span>Open, staffed, in range</span></div>
+                <div><strong><i class="bi bi-bell"></i> Instant alerts</strong><span>Push, with SMS fallback</span></div>
+            </div>
+        </div>
+    </section>
+    <main class="auth-main">
+        <div class="auth-main-inner">
+            <a href="<?= e(url('/')) ?>" class="brand-lockup text-decoration-none">
+                <img src="<?= e(url('/assets/img/logo.svg')) ?>" width="40" height="40" alt="">
+                <span class="brand-name">Musawo</span>
+            </a>
+<?php elseif ($bare): ?>
 <main class="container py-4">
     <div class="text-center mb-4">
         <a href="<?= e(url('/')) ?>" class="brand-lockup text-decoration-none">
@@ -45,6 +71,16 @@ $cdn = 'https://cdn.jsdelivr.net/npm';
         </a>
         <div class="text-muted small">Emergency medical routing for MUST students</div>
     </div>
+<?php if ($heroBanner !== null): ?>
+    <section class="hero-banner hero-banner--<?= e($heroBanner['variant'] ?? 'facility') ?>">
+        <div class="hero-eyebrow"><i class="bi <?= e($heroBanner['icon'] ?? 'bi-hospital') ?>"></i> <?= e($heroBanner['eyebrow'] ?? '') ?></div>
+        <h1><?= e($heroBanner['title'] ?? $pageTitle) ?></h1>
+        <?php if (!empty($heroBanner['text'])): ?><p><?= e($heroBanner['text']) ?></p><?php endif; ?>
+        <?php if (!empty($heroBanner['steps'])): ?>
+        <div class="hero-steps"><?php foreach ($heroBanner['steps'] as [$stepIcon, $stepLabel]): ?><span><i class="bi <?= e($stepIcon) ?>"></i> <?= e($stepLabel) ?></span><?php endforeach; ?></div>
+        <?php endif; ?>
+    </section>
+<?php endif; ?>
 <?php else: ?>
 <nav class="navbar navbar-dark bg-musawo sticky-top px-2 px-lg-3">
     <div class="d-flex align-items-center">
