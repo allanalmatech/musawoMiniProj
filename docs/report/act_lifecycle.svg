@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1150" viewBox="0 0 1260 1150" style="font-family:'Plus Jakarta Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2d2b"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2d2b" stroke-width="1.5"/></marker></defs>
+<rect width="1260" height="1150" fill="#fff"/>
+<circle cx="300" cy="40" r="14" fill="#1f2d2b"/>
+<rect x="140.0" y="73.0" width="320" height="94" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="103.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">pending</text>
+<text x="300" y="127.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Student submits report; first</text>
+<text x="300" y="149.0" text-anchor="middle" font-size="17" fill="#1f2d2b">facility alerted</text>
+<path d="M300,54 L300,73.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300,208 L399.2,270 L300,332 L200.8,270 z" fill="#fff" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="266" text-anchor="middle" font-size="16" fill="#1f2d2b">Outcome of</text>
+<text x="300" y="286" text-anchor="middle" font-size="16" fill="#1f2d2b">routing?</text>
+<path d="M300,167.0 L300,208" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="140.0" y="363.0" width="320" height="94" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="393.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">assigned</text>
+<text x="300" y="417.0" text-anchor="middle" font-size="17" fill="#1f2d2b">A clinician accepts; offer</text>
+<text x="300" y="439.0" text-anchor="middle" font-size="17" fill="#1f2d2b">closed for others</text>
+<path d="M300,332 L300,363.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="210" y="360" font-size="16" font-weight="700" fill="#0f766e">Accepted</text>
+<rect x="140.0" y="493.0" width="320" height="94" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="523.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">en_route</text>
+<text x="300" y="547.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Clinician travelling to the</text>
+<text x="300" y="569.0" text-anchor="middle" font-size="17" fill="#1f2d2b">patient</text>
+<path d="M300,457.0 L300,493.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="140.0" y="634.0" width="320" height="72" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="664.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">patient_arrived</text>
+<text x="300" y="688.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Clinician with the patient</text>
+<path d="M300,587.0 L300,634.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="140.0" y="764.0" width="320" height="72" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="794.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">in_treatment</text>
+<text x="300" y="818.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Treatment under way</text>
+<path d="M300,706.0 L300,764.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="140.0" y="893.0" width="320" height="94" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="300" y="923.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">closed</text>
+<text x="300" y="947.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Notes saved; previous</text>
+<text x="300" y="969.0" text-anchor="middle" font-size="17" fill="#1f2d2b">availability restored</text>
+<path d="M300,836.0 L300,893.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="300" cy="1050" r="16" fill="#fff" stroke="#1f2d2b" stroke-width="2"/><circle cx="300" cy="1050" r="9" fill="#1f2d2b"/>
+<path d="M300,987.0 L300,1034" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M140,410 L90,410 L90,940 L140,940" fill="none" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#a)"/>
+<text x="80" y="680" font-size="15" font-style="italic" fill="#0f766e" transform="rotate(-90 80 680)">clinician may skip steps</text>
+<rect x="560.0" y="493.0" width="260" height="94" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="690" y="523.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">cancelled</text>
+<text x="690" y="547.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Student cancels before</text>
+<text x="690" y="569.0" text-anchor="middle" font-size="17" fill="#1f2d2b">acceptance</text>
+<path d="M350,301 L350,330 L690,330 L690,493.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="430" y="320" font-size="16" font-weight="700" fill="#0f766e">Student cancels</text>
+<circle cx="690" cy="680" r="16" fill="#fff" stroke="#1f2d2b" stroke-width="2"/><circle cx="690" cy="680" r="9" fill="#1f2d2b"/>
+<path d="M690,587.0 L690,664" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="870.0" y="212.0" width="300" height="116" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="1020" y="242.0" text-anchor="middle" font-size="18" font-weight="700" font-family="DejaVu Sans Mono,monospace" fill="#0f766e">unassigned_alert</text>
+<text x="1020" y="266.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Rounds exhausted;</text>
+<text x="1020" y="288.0" text-anchor="middle" font-size="17" fill="#1f2d2b">administrators and student</text>
+<text x="1020" y="310.0" text-anchor="middle" font-size="17" fill="#1f2d2b">alerted</text>
+<path d="M399,270 L870,270" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="440" y="260" font-size="16" font-weight="700" fill="#0f766e">Rounds exhausted</text>
+<path d="M1020,408 L1119.2,470 L1020,532 L920.8,470 z" fill="#fff" stroke="#115e59" stroke-width="1.6"/>
+<text x="1020" y="466" text-anchor="middle" font-size="16" fill="#1f2d2b">Administrator</text>
+<text x="1020" y="486" text-anchor="middle" font-size="16" fill="#1f2d2b">reassigns?</text>
+<path d="M1020,328.0 L1020,408" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1119,470 L1215,470 L1215,85 L460,85 L460,79.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1000" y="76" font-size="16" font-weight="700" fill="#0f766e">Yes: back to pending</text>
+<path d="M1020,532 L1020,600 L820,600 L820,523.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="845" y="625" font-size="16" font-weight="700" fill="#0f766e">No: student cancels</text>
+<text x="480" y="1090" font-size="16" fill="#1f2d2b">Every change is written to case_events. An administrator can also</text>
+<text x="480" y="1114" font-size="16" fill="#1f2d2b">return an assigned or en_route case to pending by reassigning it.</text>
+</svg>

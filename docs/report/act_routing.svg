@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1180" viewBox="0 0 1360 1180" style="font-family:'Plus Jakarta Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2d2b"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2d2b" stroke-width="1.5"/></marker></defs>
+<rect width="1360" height="1180" fill="#fff"/>
+<rect x="30" y="16" width="350" height="1148" fill="none" stroke="#115e59" stroke-width="1.6"/>
+<rect x="30" y="16" width="350" height="44" fill="#ccfbf1" stroke="#115e59" stroke-width="1.6"/>
+<text x="205.0" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#115e59">Student</text>
+<rect x="380" y="16" width="620" height="1148" fill="none" stroke="#115e59" stroke-width="1.6"/>
+<rect x="380" y="16" width="620" height="44" fill="#ccfbf1" stroke="#115e59" stroke-width="1.6"/>
+<text x="690.0" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#115e59">Musawo system</text>
+<rect x="1000" y="16" width="330" height="1148" fill="none" stroke="#115e59" stroke-width="1.6"/>
+<rect x="1000" y="16" width="330" height="44" fill="#ccfbf1" stroke="#115e59" stroke-width="1.6"/>
+<text x="1165.0" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#115e59">Clinician</text>
+<circle cx="205" cy="100" r="14" fill="#1f2d2b"/>
+<rect x="65.0" y="146.0" width="280" height="48" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="205" y="176.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Tap &quot;Report Emergency&quot;</text>
+<path d="M205,114 L205,146.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="65.0" y="235.0" width="280" height="70" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="205" y="265.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Choose category and answer</text>
+<text x="205" y="287.0" text-anchor="middle" font-size="17" fill="#1f2d2b">red-flag questions</text>
+<path d="M205,194.0 L205,235.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M205,342 L297.8,400 L205,458 L112.19999999999999,400 z" fill="#fff" stroke="#115e59" stroke-width="1.6"/>
+<text x="205" y="396" text-anchor="middle" font-size="16" fill="#1f2d2b">Internet</text>
+<text x="205" y="416" text-anchor="middle" font-size="16" fill="#1f2d2b">available?</text>
+<path d="M205,305.0 L205,342" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="65.0" y="505.0" width="280" height="70" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="205" y="535.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Send pre-filled SMS or</text>
+<text x="205" y="557.0" text-anchor="middle" font-size="17" fill="#1f2d2b">call the facility</text>
+<path d="M205,458 L205,505.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="215" y="490" font-size="16" font-weight="700" fill="#0f766e">No</text>
+<circle cx="205" cy="640" r="16" fill="#fff" stroke="#1f2d2b" stroke-width="2"/><circle cx="205" cy="640" r="9" fill="#1f2d2b"/>
+<path d="M205,575.0 L205,624" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="440.0" y="354.0" width="300" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="384.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Score answers; set</text>
+<text x="590" y="406.0" text-anchor="middle" font-size="17" fill="#1f2d2b">severity and required</text>
+<text x="590" y="428.0" text-anchor="middle" font-size="17" fill="#1f2d2b">service</text>
+<path d="M298,400 L440,400" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="305" y="390" font-size="16" font-weight="700" fill="#0f766e">Yes</text>
+<rect x="440.0" y="464.0" width="300" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="494.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Rank open facilities that</text>
+<text x="590" y="516.0" text-anchor="middle" font-size="17" fill="#1f2d2b">offer the service and have</text>
+<text x="590" y="538.0" text-anchor="middle" font-size="17" fill="#1f2d2b">an available clinician</text>
+<path d="M590,446.0 L590,464.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590,582 L682.8,640 L590,698 L497.2,640 z" fill="#fff" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="636" text-anchor="middle" font-size="16" fill="#1f2d2b">Facility left</text>
+<text x="590" y="656" text-anchor="middle" font-size="16" fill="#1f2d2b">and round ≤ 4?</text>
+<path d="M590,556.0 L590,582" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="770.0" y="594.0" width="200" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="870" y="624.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Raise unassigned</text>
+<text x="870" y="646.0" text-anchor="middle" font-size="17" fill="#1f2d2b">alert to</text>
+<text x="870" y="668.0" text-anchor="middle" font-size="17" fill="#1f2d2b">administrators</text>
+<path d="M683,640 L770,640" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="690" y="630" font-size="16" font-weight="700" fill="#0f766e">No</text>
+<circle cx="870" cy="728" r="16" fill="#fff" stroke="#1f2d2b" stroke-width="2"/><circle cx="870" cy="728" r="9" fill="#1f2d2b"/>
+<path d="M870,686.0 L870,712" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="440.0" y="734.0" width="300" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="764.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Offer case to clinicians</text>
+<text x="590" y="786.0" text-anchor="middle" font-size="17" fill="#1f2d2b">at the nearest facility;</text>
+<text x="590" y="808.0" text-anchor="middle" font-size="17" fill="#1f2d2b">start timer</text>
+<path d="M590,698 L590,734.0" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="600" y="728" font-size="16" font-weight="700" fill="#0f766e">Yes</text>
+<rect x="1040.0" y="756.0" width="250" height="48" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="1165" y="786.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Receive full-screen alert</text>
+<path d="M740,780 L1040,780" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1165,852 L1257.8,910 L1165,968 L1072.2,910 z" fill="#fff" stroke="#115e59" stroke-width="1.6"/>
+<text x="1165" y="916" text-anchor="middle" font-size="16" fill="#1f2d2b">Accept?</text>
+<path d="M1165,804.0 L1165,852" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="440.0" y="864.0" width="300" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="894.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Timeout (90 s, 60 s if</text>
+<text x="590" y="916.0" text-anchor="middle" font-size="17" fill="#1f2d2b">critical) or all declined:</text>
+<text x="590" y="938.0" text-anchor="middle" font-size="17" fill="#1f2d2b">next round</text>
+<path d="M1072,910 L740,910" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="940" y="900" font-size="16" font-weight="700" fill="#0f766e">No / no reply</text>
+<path d="M440,910 L420,910 L420,640 L497,640" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="440.0" y="994.0" width="300" height="92" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="590" y="1024.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Assign case atomically</text>
+<text x="590" y="1046.0" text-anchor="middle" font-size="17" fill="#1f2d2b">(first acceptance wins);</text>
+<text x="590" y="1068.0" text-anchor="middle" font-size="17" fill="#1f2d2b">notify student</text>
+<path d="M1165,968 L1165,1040 L740,1040" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1175" y="1000" font-size="16" font-weight="700" fill="#0f766e">Yes</text>
+<rect x="65.0" y="1005.0" width="280" height="70" rx="20" fill="#f0fdfa" stroke="#115e59" stroke-width="1.6"/>
+<text x="205" y="1035.0" text-anchor="middle" font-size="17" fill="#1f2d2b">Track case and call the</text>
+<text x="205" y="1057.0" text-anchor="middle" font-size="17" fill="#1f2d2b">facility</text>
+<path d="M440,1040 L345,1040" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<circle cx="205" cy="1130" r="16" fill="#fff" stroke="#1f2d2b" stroke-width="2"/><circle cx="205" cy="1130" r="9" fill="#1f2d2b"/>
+<path d="M205,1075.0 L205,1114" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

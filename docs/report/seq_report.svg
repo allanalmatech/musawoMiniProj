@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="1406" viewBox="0 0 1370 1406" style="font-family:'Plus Jakarta Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2d2b"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2d2b" stroke-width="1.5"/></marker></defs>
+<rect width="1370" height="1406" fill="#fff"/>
+<line x1="115" y1="82" x2="115" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<line x1="343" y1="82" x2="343" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<line x1="571" y1="82" x2="571" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<line x1="799" y1="82" x2="799" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<line x1="1027" y1="82" x2="1027" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<line x1="1255" y1="82" x2="1255" y2="1392" stroke="#5b6b68" stroke-width="1.4" stroke-dasharray="7 6"/>
+<rect x="20" y="718" width="1330" height="542" fill="none" stroke="#115e59" stroke-width="1.6"/>
+<path d="M20,718 h51 v20 l-9,9 h-42 z" fill="#ccfbf1" stroke="#115e59" stroke-width="1.6"/>
+<text x="28" y="739" font-size="17" font-weight="700" fill="#115e59">alt</text>
+<text x="81" y="739" font-size="17" font-style="italic" fill="#115e59">[first clinician to accept]</text>
+<line x1="20" y1="1040" x2="1350" y2="1040" stroke="#115e59" stroke-width="1.4" stroke-dasharray="9 6"/>
+<text x="30" y="1062" font-size="17" font-style="italic" fill="#115e59">[a later clinician accepts the same case]</text>
+<rect x="20" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="115" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">Student app</text>
+<rect x="248" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="343" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">REST API</text>
+<rect x="476" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="571" y="46" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">Triage and</text>
+<text x="571" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">routing</text>
+<rect x="704" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="799" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">MariaDB</text>
+<rect x="932" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="1027" y="46" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">Notification</text>
+<text x="1027" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">service</text>
+<rect x="1160" y="20" width="190" height="62" rx="6" fill="#ccfbf1" stroke="#115e59" stroke-width="1.8"/>
+<text x="1255" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#115e59">Clinician app</text>
+<line x1="115" y1="120" x2="341" y2="120" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="123" y="94" width="343.4" height="21" fill="#fff"/>
+<text x="127" y="111" font-size="17" fill="#1f2d2b">1. POST /cases (category, answers, GPS)</text>
+<line x1="343" y1="166" x2="569" y2="166" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="140" width="248.79999999999998" height="21" fill="#fff"/>
+<text x="355" y="157" font-size="17" fill="#1f2d2b">2. triage(category, answers)</text>
+<path d="M571,202 h55 v26 h-53" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="635" y="220" font-size="17" fill="#1f2d2b">3. base score + red flags, severity floor</text>
+<line x1="571" y1="266" x2="345" y2="266" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="351" y="240" width="257.4" height="21" fill="#fff"/>
+<text x="355" y="257" font-size="17" fill="#1f2d2b">4. severity, required service</text>
+<line x1="343" y1="312" x2="797" y2="312" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="286" width="352.0" height="21" fill="#fff"/>
+<text x="355" y="303" font-size="17" fill="#1f2d2b">5. INSERT case, answers; event &quot;created&quot;</text>
+<line x1="343" y1="358" x2="569" y2="358" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="332" width="205.79999999999998" height="21" fill="#fff"/>
+<text x="355" y="349" font-size="17" fill="#1f2d2b">6. route case (round 1)</text>
+<line x1="571" y1="404" x2="797" y2="404" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="579" y="378" width="257.4" height="21" fill="#fff"/>
+<text x="583" y="395" font-size="17" fill="#1f2d2b">7. SELECT eligible facilities</text>
+<line x1="799" y1="450" x2="573" y2="450" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="579" y="424" width="352.0" height="21" fill="#fff"/>
+<text x="583" y="441" font-size="17" fill="#1f2d2b">8. open, service offered, clinician free</text>
+<path d="M571,486 h55 v26 h-53" fill="none" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="635" y="504" font-size="17" fill="#1f2d2b">9. rank by haversine distance</text>
+<line x1="571" y1="550" x2="797" y2="550" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="579" y="524" width="377.8" height="21" fill="#fff"/>
+<text x="583" y="541" font-size="17" fill="#1f2d2b">10. INSERT case_assignments; event &quot;routed&quot;</text>
+<line x1="571" y1="596" x2="1025" y2="596" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="579" y="570" width="352.0" height="21" fill="#fff"/>
+<text x="583" y="587" font-size="17" fill="#1f2d2b">11. alert clinicians at nearest facility</text>
+<line x1="1027" y1="642" x2="1253" y2="642" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1035" y="616" width="326.2" height="21" fill="#fff"/>
+<text x="1039" y="633" font-size="17" fill="#1f2d2b">12. push alert + inbox (SMS fallback)</text>
+<line x1="343" y1="688" x2="117" y2="688" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="123" y="662" width="352.0" height="21" fill="#fff"/>
+<text x="127" y="679" font-size="17" fill="#1f2d2b">13. 201 Created: case reference, pending</text>
+<line x1="1255" y1="778" x2="345" y2="778" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="752" width="300.4" height="21" fill="#fff"/>
+<text x="355" y="769" font-size="17" fill="#1f2d2b">14. POST /doctor/cases/{id}/accept</text>
+<line x1="343" y1="824" x2="797" y2="824" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="798" width="352.0" height="21" fill="#fff"/>
+<text x="355" y="815" font-size="17" fill="#1f2d2b">15. UPDATE case WHERE status = &#x27;pending&#x27;</text>
+<line x1="799" y1="870" x2="345" y2="870" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="351" y="844" width="214.39999999999998" height="21" fill="#fff"/>
+<text x="355" y="861" font-size="17" fill="#1f2d2b">16. 1 row: case assigned</text>
+<line x1="343" y1="916" x2="797" y2="916" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="890" width="360.59999999999997" height="21" fill="#fff"/>
+<text x="355" y="907" font-size="17" fill="#1f2d2b">17. offer accepted; clinician busy; event</text>
+<line x1="343" y1="962" x2="1025" y2="962" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="936" width="162.79999999999998" height="21" fill="#fff"/>
+<text x="355" y="953" font-size="17" fill="#1f2d2b">18. notify student</text>
+<line x1="1027" y1="1008" x2="117" y2="1008" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="123" y="982" width="334.8" height="21" fill="#fff"/>
+<text x="127" y="999" font-size="17" fill="#1f2d2b">19. clinician accepted; facility phone</text>
+<line x1="1255" y1="1092" x2="345" y2="1092" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="1066" width="300.4" height="21" fill="#fff"/>
+<text x="355" y="1083" font-size="17" fill="#1f2d2b">20. POST /doctor/cases/{id}/accept</text>
+<line x1="343" y1="1138" x2="797" y2="1138" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="351" y="1112" width="352.0" height="21" fill="#fff"/>
+<text x="355" y="1129" font-size="17" fill="#1f2d2b">21. UPDATE case WHERE status = &#x27;pending&#x27;</text>
+<line x1="799" y1="1184" x2="345" y2="1184" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="351" y="1158" width="162.79999999999998" height="21" fill="#fff"/>
+<text x="355" y="1175" font-size="17" fill="#1f2d2b">22. 0 rows updated</text>
+<line x1="343" y1="1230" x2="1253" y2="1230" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="351" y="1204" width="257.4" height="21" fill="#fff"/>
+<text x="355" y="1221" font-size="17" fill="#1f2d2b">23. error: case already taken</text>
+<line x1="115" y1="1304" x2="341" y2="1304" stroke="#1f2d2b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="123" y="1278" width="231.6" height="21" fill="#fff"/>
+<text x="127" y="1295" font-size="17" fill="#1f2d2b">24. GET /cases/{id}/status</text>
+<line x1="343" y1="1350" x2="117" y2="1350" stroke="#1f2d2b" stroke-width="1.6" stroke-dasharray="8 5" marker-end="url(#o)"/>
+<rect x="123" y="1324" width="386.4" height="21" fill="#fff"/>
+<text x="127" y="1341" font-size="17" fill="#1f2d2b">25. assigned: clinician and facility details</text>
+</svg>
